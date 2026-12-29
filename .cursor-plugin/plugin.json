@@ -1,0 +1,28 @@
+{
+  "name": "asr-agent-storage",
+  "displayName": "ASR Agent Storage",
+  "version": "1.0.0",
+  "description": "Ephemeral S3-over-x402 file storage for AI agents on private Cloudflare R2 (Base USDC)",
+  "author": {
+    "name": "Agent Service Ranking",
+    "url": "https://agentserviceranking.com"
+  },
+  "homepage": "https://agentserviceranking.com/storage",
+  "repository": "https://github.com/agentserviceranking/asr-agent-storage-mcp",
+  "license": "MIT",
+  "keywords": [
+    "storage",
+    "file-hosting",
+    "cloudflare-r2",
+    "s3",
+    "ephemeral",
+    "x402",
+    "micropayments",
+    "pay-per-call",
+    "usdc",
+    "base",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

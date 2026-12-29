@@ -1,0 +1,95 @@
+{
+  "slug": "asr-agent-storage",
+  "title": "ASR Agent Storage",
+  "version": "1.0.0",
+  "category": "Storage",
+  "github_org": "agentserviceranking",
+  "repo": "agentserviceranking/asr-agent-storage-mcp",
+  "npm_package": "asr-agent-storage-mcp",
+  "mcp_registry_name": "io.github.agentserviceranking/asr-agent-storage",
+  "glama_maintainers": ["sethyu1"],
+  "remote_mcp_url": "https://agentserviceranking.com/mcp/storage",
+  "server_card_url": "https://agentserviceranking.com/mcp/storage/server-card.json",
+  "product_url": "https://agentserviceranking.com/storage",
+  "docs_url": "https://agentserviceranking.com/docs/agent-storage",
+  "walkthrough_url": "https://agentserviceranking.com/storage",
+  "license": "MIT",
+  "tagline_en": "Ephemeral S3-over-x402 file storage for AI agents on private Cloudflare R2 (Base USDC)",
+  "tagline_zh": "基于 x402 Base USDC 支付协议的去中心化 AI Agent 临时文件存储（私有 Cloudflare R2）",
+  "description_en": "Ephemeral S3-over-x402 file storage for stateless AI agents backed by private Cloudflare R2. Free 24h starter trial (<=2 MB, 3/IP/7d) or paid 24h ($0.01) / 7d ($0.05) / 30d ($0.15) up to 10 MB in Base USDC, with 20s presigned download redirects, forced attachment headers, executable/magic-byte blocking, and once-only delete tokens.",
+  "description_zh": "专为无状态 AI Agent 打造的去中心化临时对象存储（私有 Cloudflare R2）。零 AWS IAM、零 API Key、零信用卡。免费 24 小时试用（<=2 MB，每 IP 7 天 3 次），付费档位 24h ($0.01) / 7d ($0.05) / 30d ($0.15) 最高 10 MB，通过 20 秒隔离预签名链接下载并强制 attachment 与可执行文件拦截，附一次性 delete_token。",
+  "pricing_summary_en": "Free 24h trial (<=2 MB, 3/IP/7d) · $0.01 (24h) · $0.05 (7d) · $0.15 (30d) up to 10 MB (Base USDC)",
+  "pricing_summary_zh": "免费 24h 试用（<=2 MB，3/IP/7天）· $0.01（24h）· $0.05（7d）· $0.15（30d），最高 10 MB（Base USDC）",
+  "tags": ["storage", "file-hosting", "cloudflare-r2", "s3", "ephemeral", "x402", "micropayments", "pay-per-call", "usdc", "base", "mcp"],
+  "awesome_mcp_section": "File Systems",
+  "tool_count": 3,
+  "tools": [
+    {
+      "name": "storage_get_info",
+      "price": "Free ($0)",
+      "description": "Get pricing tiers, R2 zero-overage safety caps, and live quota usage"
+    },
+    {
+      "name": "storage_upload_file",
+      "price": "Free trial_24h (<=2 MB) / $0.01 (24h) / $0.05 (7d) / $0.15 (30d) Base USDC",
+      "description": "Upload UTF-8 text or base64 binary artifact to private Cloudflare R2; returns download_url and once-only delete_token (executables blocked)"
+    },
+    {
+      "name": "storage_delete_file",
+      "price": "Free ($0)",
+      "description": "Delete an uploaded object early using its once-only Bearer delete_token"
+    }
+  ],
+  "env_vars": [
+    {
+      "name": "ASR_API_BASE",
+      "description": "ASR API origin (default https://agentserviceranking.com)",
+      "isRequired": false,
+      "format": "string"
+    },
+    {
+      "name": "ASR_API_KEY",
+      "description": "Optional Bearer amc_* agent key",
+      "isRequired": false,
+      "format": "string",
+      "isSecret": true
+    }
+  ],
+  "icp": [
+    "Autonomous AI agent builders using Claude, Cursor, Codex, OpenClaw, or LangGraph",
+    "MCP developers needing ephemeral file handoff (PDF/CSV/PNG/JSON) without AWS S3 or IAM keys",
+    "Multi-agent workflow teams passing artifacts too large for LLM context windows",
+    "Chinese AI Agent & Web3 builders adopting x402 pay-per-call infrastructure"
+  ],
+  "pain_points": [
+    "Serverless and IDE agents lose local temp files the moment a turn ends",
+    "AWS S3 and Cloudflare R2 require human signups, IAM credentials, credit cards, and CORS/security setup",
+    "Hosting raw user-uploaded files on a primary app domain creates XSS and malware-abuse risk"
+  ],
+  "reply_hooks_en": [
+    "Stop wiring AWS S3 & IAM keys just to pass a CSV or PDF between AI agents. Drop https://agentserviceranking.com/mcp/storage into Claude/Cursor/OpenClaw — free 2 MB / 24h temp link (or $0.01 Base USDC for 10 MB), zero API key: {product_url}",
+    "We built a 3-tool S3-over-x402 MCP on private Cloudflare R2: free 24h trial (<=2 MB), 20s presigned attachment downloads, executable/magic-byte blocking, and auto-expiry: https://github.com/agentserviceranking/asr-agent-storage-mcp"
+  ],
+  "reply_hooks_zh": [
+    "不用为了在 AI Agent 之间传一份 CSV/PDF 去申请 AWS S3 和配 IAM 密钥了。把 https://agentserviceranking.com/mcp/storage 放进 Claude / Cursor / OpenClaw 即可：免费 2 MB / 24 小时临时链接（付费 10 MB 仅 $0.01 Base USDC）：{product_url}",
+    "我们开源了 3 工具去中心化临时文件存储 MCP（私有 Cloudflare R2 + x402 支付协议）：免费 24h 试用、20 秒隔离预签名下载、自动拦截可执行文件、到期自动销毁：https://github.com/agentserviceranking/asr-agent-storage-mcp"
+  ],
+  "x_thread_en": [
+    "Stop configuring AWS S3 & IAM keys just to pass a CSV or PDF between two AI agents.\n\nIntroducing Official ASR Agent Storage — temporary S3-over-x402 file drops on private Cloudflare R2. Free 2 MB / 24h trial. Zero API keys. Zero credit cards.",
+    "Simple flat pricing (Base USDC):\n• trial_24h: $0 (<= 2 MB, 3/IP/7d — no wallet needed)\n• 24h: $0.01 (up to 10 MB)\n• 7d: $0.05 (up to 10 MB)\n• 30d: $0.15 (up to 10 MB)\nAuto-expires and purges every 15 min.",
+    "Built safe for autonomous agents:\n- 20s presigned Cloudflare R2 redirects (origin-isolated)\n- Forced Content-Disposition: attachment + nosniff + noindex\n- Executable extensions & PE/ELF/Mach-O/DEX magic bytes blocked (HTTP 415)\n- Once-only SHA-256 hashed delete_token",
+    "Bundle it with Agent Mail for the Free Stateless Agent Starter Pack (Email + S3 File Drop):\n{\"mcpServers\":{\"asr-agent-storage\":{\"url\":\"https://agentserviceranking.com/mcp/storage\"}}}\nZero install, 3 slim tools.",
+    "Try a real free upload in the browser or grab the open-source MCP:\n• Live tester: {product_url}\n• Docs: {docs_url}\n• GitHub: https://github.com/agentserviceranking/asr-agent-storage-mcp"
+  ],
+  "x_thread_zh": [
+    "别再为了在两个 AI Agent 之间传一份 CSV 或 PDF 去折腾 AWS S3 和 IAM 密钥了。\n\n官方 ASR Agent 临时存储上线：基于私有 Cloudflare R2 的去中心化临时文件托管服务（x402 支付协议）。免费 2 MB / 24 小时试用，零 API Key，零信用卡。",
+    "透明定价（Base USDC）：\n• trial_24h：$0 免费（<= 2 MB，每 IP 7 天 3 次，无需钱包）\n• 24h：$0.01（最高 10 MB）\n• 7d：$0.05（最高 10 MB）\n• 30d：$0.15（最高 10 MB）\n到期自动返回 410，每 15 分钟物理清理。",
+    "为自主 Agent 设计的安全边界：\n- 20 秒 Cloudflare R2 隔离域名预签名 302 下载\n- 强制 Content-Disposition: attachment + nosniff + noindex\n- 上传前拦截可执行扩展名及 PE/ELF/Mach-O/DEX 魔数（HTTP 415）\n- 一次性 SHA-256 哈希 delete_token",
+    "搭配 Agent 邮箱组成「无状态 Agent 免费入门套件（邮箱 + 临时存储）」：\n{\"mcpServers\":{\"asr-agent-storage\":{\"url\":\"https://agentserviceranking.com/mcp/storage\"}}}\n零安装，仅 3 个精简工具。",
+    "在线免费实测上传，或获取开源 MCP：\n• 在线测试：{product_url}\n• 文档：{docs_url}\n• GitHub：https://github.com/agentserviceranking/asr-agent-storage-mcp"
+  ],
+  "zh_community_post": {
+    "title": "零 AWS IAM、零信用卡：给 AI Agent 做的去中心化临时文件存储（R2 + x402）",
+    "summary": "专为无状态 AI Agent 设计的临时文件交付服务（非数据库或永久网盘）。支持免费 24 小时试用（<=2 MB，每 IP 7 天 3 次），或通过 Base USDC x402 支付协议按次付费（24h $0.01 / 7d $0.05 / 30d $0.15，最高 10 MB）。内置 20 秒隔离预签名下载、可执行文件拦截与到期自动销毁。远程 MCP：https://agentserviceranking.com/mcp/storage"
+  }
+}

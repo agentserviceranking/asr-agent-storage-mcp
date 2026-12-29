@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "asr-agent-storage": {
+      "url": "https://agentserviceranking.com/mcp/storage"
+    }
+  }
+}
